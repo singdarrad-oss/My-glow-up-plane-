@@ -3,624 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой Декабрь 🎀</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --sage: #7A8B69;
-            --rose: #D4A5A5;
-            --chocolate: #4A3728;
-            --rose-light: #F5E6E6;
-            --sage-light: #E8EDE5;
-            --white: #FFFFFF;
-            --shadow: 0 4px 20px rgba(74, 55, 40, 0.1);
-            --today-glow: #7A8B69;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background: var(--rose-light);
-            color: var(--chocolate);
-            padding-bottom: 90px;
-            min-height: 100vh;
-        }
-        h1, h2, h3 { font-family: 'Playfair Display', serif; }
-
-        /* ШАПКА */
-        header {
-            background: linear-gradient(135deg, var(--rose) 0%, var(--white) 100%);
-            padding: 25px 20px 20px;
-            border-bottom-left-radius: 35px;
-            border-bottom-right-radius: 35px;
-            box-shadow: var(--shadow);
-            text-align: center;
-            position: relative;
-        }
-        header h1 { font-size: 26px; margin-bottom: 5px; font-weight: 700; color: var(--chocolate); }
-        .date-display { font-size: 14px; opacity: 0.7; margin-bottom: 12px; font-weight: 500; }
-        .duty-badge {
-            display: inline-block;
-            padding: 6px 18px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-        .duty-on { background: var(--chocolate); color: var(--white); }
-        .duty-off { background: var(--sage); color: var(--white); }
-
-        /* ПЕРЕКЛЮЧАТЕЛЬ ДНЕЙ */
-        .day-switcher {
-            display: flex;
-            overflow-x: auto;
-            gap: 8px;
-            padding: 15px 20px 5px;
-            scrollbar-width: none;
-        }
-        .day-switcher::-webkit-scrollbar { display: none; }
-        .day-btn {
-            flex-shrink: 0;
-            padding: 10px 14px;
-            border-radius: 15px;
-            border: 2px solid var(--rose);
-            background: var(--white);
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--chocolate);
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-            min-width: 60px;
-        }
-        .day-btn .day-num { font-size: 16px; display: block; margin-bottom: 2px; }
-        .day-btn .day-name { font-size: 10px; opacity: 0.7; }
-        .day-btn.active {
-            background: var(--today-glow);
-            color: var(--white);
-            border-color: var(--sage);
-            transform: scale(1.1);
-            box-shadow: 0 0 20px rgba(122, 139, 105, 0.5);
-            font-weight: 700;
-        }
-        .day-btn.duty-day { border-color: var(--chocolate); }
-
-        /* СТРАНИЦЫ */
-        .page { display: none; padding: 15px 20px; animation: fadeIn 0.4s ease; }
-        .page.active { display: block; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* КАРТОЧКИ */
-        .card {
-            background: var(--white);
-            border-radius: 22px;
-            padding: 20px;
-            margin-bottom: 15px;
-            box-shadow: var(--shadow);
-            border: 1px solid rgba(212, 165, 165, 0.3);
-            position: relative;
-        }
-        .card-title {
-            font-size: 17px;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 700;
-            color: var(--chocolate);
-        }
-        .sticker-img {
-            width: 32px;
-            height: 32px;
-            object-fit: contain;
-        }
-
-        /* ЗАДАЧИ */
-        .task {
-            display: flex;
-            align-items: center;
-            padding: 12px 10px;
-            border-bottom: 1px solid var(--rose-light);
-            cursor: pointer;
-            transition: all 0.2s;
-            border-radius: 10px;
-        }
-        .task:hover { background: var(--sage-light); }
-        .task:last-child { border-bottom: none; }
-        .task input[type="checkbox"] {
-            width: 22px; height: 22px;
-            margin-right: 12px;
-            accent-color: var(--sage);
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .task span { font-size: 14px; font-weight: 500; }
-        .task.completed span { text-decoration: line-through; opacity: 0.5; }
-        .task .task-sticker { margin-right: 8px; width: 28px; height: 28px; }
-
-        /* КНОПКИ */
-        .add-btn {
-            background: var(--rose);
-            color: var(--white);
-            border: 2px dashed var(--rose);
-            padding: 12px 18px;
-            border-radius: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 10px;
-            font-size: 14px;
-            font-family: 'Montserrat', sans-serif;
-            transition: all 0.2s;
-            width: 100%;
-        }
-        .add-btn:hover { background: var(--sage); border-color: var(--sage); }
-
-        /* ВОДА */
-        .water-tracker {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            padding: 15px 0;
-        }
-        .water-drop {
-            width: 40px;
-            height: 40px;
-            cursor: pointer;
-            transition: all 0.3s;
-            opacity: 0.25;
-            filter: grayscale(100%);
-        }
-        .water-drop.filled {
-            opacity: 1;
-            filter: grayscale(0%);
-            transform: scale(1.2);
-            animation: dropPop 0.4s ease;
-        }
-        @keyframes dropPop {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.5); }
-            100% { transform: scale(1.2); }
-        }
-        .water-info {
-            text-align: center;
-            font-size: 14px;
-            margin-top: 10px;
-            font-weight: 600;
-            color: var(--chocolate);
-        }
-
-        /* НАСТРОЕНИЕ */
-        .mood-options {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 10px;
-        }
-        .mood-btn {
-            width: 50px;
-            height: 50px;
-            cursor: pointer;
-            opacity: 0.4;
-            transition: all 0.3s;
-        }
-        .mood-btn.selected { opacity: 1; transform: scale(1.3); }
-
-        /* ПРОГРЕСС */
-        .stat-number {
-            font-size: 42px;
-            font-weight: 700;
-            font-family: 'Playfair Display', serif;
-            color: var(--chocolate);
-            text-align: center;
-        }
-        .progress-bar {
-            background: var(--rose-light);
-            border-radius: 10px;
-            height: 14px;
-            overflow: hidden;
-            margin: 10px 0;
-        }
-        .progress-fill {
-            background: linear-gradient(90deg, var(--sage) 0%, var(--chocolate) 100%);
-            height: 100%;
-            border-radius: 10px;
-            transition: width 0.5s ease;
-        }
-
-        /* НИЖНЯЯ НАВИГАЦИЯ */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: var(--white);
-            display: flex;
-            justify-content: space-around;
-            padding: 12px 0 20px;
-            border-top-left-radius: 30px;
-            border-top-right-radius: 30px;
-            box-shadow: 0 -4px 20px rgba(74, 55, 40, 0.1);
-            z-index: 100;
-        }
-        .nav-item {
-            text-align: center;
-            font-size: 10px;
-            color: var(--chocolate);
-            cursor: pointer;
-            transition: all 0.2s;
-            padding: 5px 10px;
-            opacity: 0.6;
-        }
-        .nav-item.active { opacity: 1; font-weight: 700; }
-        .nav-icon { width: 28px; height: 28px; display: block; margin: 0 auto 3px; }
-        .nav-item.active .nav-icon { transform: scale(1.2); }
-
-        /* ТЕКСТОВЫЕ ПОЛЯ */
-        textarea, input[type="text"] {
-            width: 100%;
-            border: none;
-            outline: none;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 14px;
-            background: transparent;
-            resize: none;
-            color: var(--chocolate);
-        }
-        textarea { min-height: 60px; }
-
-        /* НОВОГОДНЯЯ АКТИВНОСТЬ */
-        .xmas-task {
-            background: linear-gradient(135deg, var(--sage-light) 0%, var(--rose-light) 100%);
-            border: 2px solid var(--sage);
-            border-radius: 15px;
-            padding: 15px;
-            margin-top: 10px;
-            text-align: center;
-        }
-        .xmas-task .xmas-emoji { width: 50px; height: 50px; margin-bottom: 8px; }
-        .xmas-task .xmas-text { font-size: 14px; font-weight: 600; color: var(--chocolate); }
-    </style>
+    <title>My Glow Up Plan 🎀</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div class="app-container">
+        <!-- Шапка -->
+        <header class="top-bar">
+            <div class="date-display" id="currentDate"></div>
+            <button class="lang-switch" id="langSwitch">RU | EN</button>
+        </header>
 
-    <!-- ШАПКА -->
-    <header>
-        <h1>Мой Декабрь 🎀</h1>
-        <div class="date-display" id="dateDisplay">Вторник, 1 декабря</div>
-        <div class="duty-badge duty-on" id="dutyBadge">🧹 Дежурство</div>
-    </header>
+        <!-- Основной контент -->
+        <main class="content">
+            <!-- Вкладка 1: Главная -->
+            <section id="tab-home" class="tab active">
+                <div class="sticker-deco">🎀</div>
+                <h2 data-ru="Доброе утро!" data-en="Good morning!">Доброе утро! ☕</h2>
+                
+                <div class="widget word-of-day">
+                    <h3 data-ru="Слово дня" data-en="Word of the day">Слово дня 🌸</h3>
+                    <p class="word">Уют <span class="en-word">Cozy</span></p>
+                </div>
 
-    <!-- ПЕРЕКЛЮЧАТЕЛЬ ДНЕЙ -->
-    <div class="day-switcher" id="daySwitcher"></div>
+                <div class="widget playlist">
+                    <h3 data-ru="Плейлист дня" data-en="Playlist of the day">Плейлист дня 🎧</h3>
+                    <input type="text" placeholder="Вставь ссылку на Spotify/YouTube..." id="playlistInput">
+                </div>
 
-    <!-- СТРАНИЦА 1: ГЛАВНАЯ -->
-    <div class="page active" id="page-home">
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/2728.png" class="sticker-img">
-                Слово дня
-            </h3>
-            <p style="font-style: italic; font-size: 15px;" id="wordOfDay">Serendipity — счастливая случайность</p>
-        </div>
+                <div class="widget gratitude">
+                    <h3 data-ru="Благодарность дня" data-en="Gratitude of the day">Благодарность дня 🌸</h3>
+                    <textarea placeholder="Сегодня я благодарна за..." id="gratitudeInput"></textarea>
+                </div>
 
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f3a7.png" class="sticker-img">
-                Плейлист дня
-            </h3>
-            <input type="text" id="playlistInput" placeholder="Вставь ссылку на Spotify / YouTube...">
-        </div>
+                <div class="widget mood-tracker">
+                    <h3 data-ru="Настроение и энергия" data-en="Mood & Energy">Настроение и энергия 🧸</h3>
+                    <div class="mood-options">
+                        <span class="mood-btn" data-mood="calm">☁️</span>
+                        <span class="mood-btn" data-mood="happy">🌸</span>
+                        <span class="mood-btn" data-mood="tired">🧸</span>
+                        <span class="mood-btn" data-mood="energetic">🎀</span>
+                    </div>
+                </div>
 
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f64f.png" class="sticker-img">
-                Благодарность дня
-            </h3>
-            <textarea id="gratitudeInput" placeholder="Сегодня я благодарна за..."></textarea>
-        </div>
+                <div class="widget countdown">
+                    <h3 data-ru="До Нового года" data-en="Until New Year">До Нового года 🎄</h3>
+                    <p class="countdown-number" id="daysToNY">30</p>
+                    <p data-ru="дней" data-en="days">дней</p>
+                </div>
+            </section>
 
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f384.png" class="sticker-img">
-                До Нового года
-            </h3>
-            <div class="stat-number" id="countdown">30</div>
-            <p style="font-size: 13px; opacity: 0.7; text-align: center;">дней осталось 🎅</p>
-        </div>
+            <!-- Вкладка 2: Расписание -->
+            <section id="tab-schedule" class="tab">
+                <div class="day-selector">
+                    <button class="day-btn" id="prevDay">←</button>
+                    <span class="current-day-display" id="currentDayDisplay"></span>
+                    <button class="day-btn" id="nextDay">→</button>
+                </div>
+
+                <div class="alert-box kitchen-duty" id="kitchenAlert" style="display:none;">
+                    🧇 Сегодня ты дежуришь на кухне! Выдели 30-60 мин.
+                </div>
+
+                <div class="alert-box advent" id="adventAlert" style="display:none;">
+                    🎄 Открой адвент-календарь! (Осталось дней до НГ: <span id="daysToNYAdv">24</span>)
+                </div>
+
+                <h2 data-ru="Мой день" data-en="My day">Мой день 🗓️</h2>
+
+                <div class="schedule-block">
+                    <h3 data-ru="Утро" data-en="Morning">Утро ☀️</h3>
+                    <ul class="task-list" id="morningTasks">
+                        <li><input type="checkbox" id="task1"> <label for="task1" data-ru="6:00 - Подъем и умывание" data-en="6:00 - Wake up & wash up">6:00 - Подъем и умывание ☁️</label></li>
+                        <li><input type="checkbox" id="task2"> <label for="task2" data-ru="6:15 - Помощь маме и завтрак" data-en="6:15 - Help mom & breakfast">6:15 - Помощь маме и завтрак 🥐🥞</label></li>
+                        <li><input type="checkbox" id="task3"> <label for="task3" data-ru="7:30 - Утренняя прогулка/пробежка" data-en="7:30 - Morning walk/run">7:30 - Утренняя прогулка/пробежка 🌸</label></li>
+                        <li><input type="checkbox" id="task4"> <label for="task4" data-ru="8:00 - Сборы (15 мин)" data-en="8:00 - Get ready (15 min)">8:00 - Сборы (15 мин) 🎀</label></li>
+                        <li class="kitchen-task" style="display:none;"><input type="checkbox" id="kitchen1"> <label for="kitchen1" data-ru="Уборка кухни утром (30-60 мин)" data-en="Kitchen cleaning morning (30-60 min)">Уборка кухни утром (30-60 мин) 🧇</label></li>
+                    </ul>
+                </div>
+
+                <div class="schedule-block">
+                    <h3 data-ru="Учеба" data-en="Study">Учеба 📚</h3>
+                    <ul class="task-list" id="studyTasks">
+                        <li><input type="checkbox" id="study1"> <label for="study1">9:00 - <input type="text" class="subject-input" placeholder="Предмет" id="subject1"></label></li>
+                        <li><input type="checkbox" id="study2"> <label for="study2">10:00 - <input type="text" class="subject-input" placeholder="Предмет" id="subject2"></label></li>
+                        <li><input type="checkbox" id="study3"> <label for="study3">11:00 - <input type="text" class="subject-input" placeholder="Предмет" id="subject3"></label></li>
+                        <li><input type="checkbox" id="study4"> <label for="study4">12:00 - <input type="text" class="subject-input" placeholder="Предмет" id="subject4"></label></li>
+                        <li><input type="checkbox" id="study5"> <label for="study5">13:00 - <input type="text" class="subject-input" placeholder="Предмет" id="subject5"></label></li>
+                    </ul>
+                </div>
+
+                <div class="schedule-block">
+                    <h3 data-ru="Обед" data-en="Lunch">Обед 🥨</h3>
+                    <ul class="task-list">
+                        <li><input type="checkbox" id="lunch1"> <label for="lunch1" data-ru="13:00 - Обед" data-en="13:00 - Lunch">13:00 - Обед 🥨</label></li>
+                        <li class="kitchen-task" style="display:none;"><input type="checkbox" id="kitchen2"> <label for="kitchen2" data-ru="Уборка после обеда (30-60 мин)" data-en="Kitchen cleaning after lunch (30-60 min)">Уборка после обеда (30-60 мин) 🧇</label></li>
+                    </ul>
+                </div>
+
+                <div class="schedule-block">
+                    <h3 data-ru="Вечер" data-en="Evening">Вечер 🌙</h3>
+                    <ul class="task-list" id="eveningTasks">
+                        <li><input type="checkbox" id="task5"> <label for="task5" data-ru="15:00 - Прогулка после школы" data-en="15:00 - Walk after school">15:00 - Прогулка после школы 🌸</label></li>
+                        <li><input type="checkbox" id="task6"> <label for="task6" data-ru="16:00 - Спорт (Кардио/Пилатес/Силовая)" data-en="16:00 - Sport (Cardio/Pilates/Strength)">16:00 - Спорт (Кардио/Пилатес/Силовая) 🎧</label></li>
+                        <li><input type="checkbox" id="task7"> <label for="task7" data-ru="17:00 - Дела по дому (30 мин)" data-en="17:00 - House chores (30 min)">17:00 - Дела по дому (30 мин) 🎀</label></li>
+                        <li><input type="checkbox" id="task8"> <label for="task8" data-ru="17:30 - Массаж гуаша" data-en="17:30 - Gua sha massage">17:30 - Массаж гуаша 🐚</label></li>
+                        <li><input type="checkbox" id="task9"> <label for="task9" data-ru="18:00 - Six Why" data-en="18:00 - Six Why">18:00 - Six Why 🧸</label></li>
+                        <li><input type="checkbox" id="task10"> <label for="task10" data-ru="18:30 - Когнитивная психология" data-en="18:30 - Cognitive psychology">18:30 - Когнитивная психология 🧸</label></li>
+                        <li><input type="checkbox" id="task11"> <label for="task11" data-ru="19:00 - Ужин" data-en="19:00 - Dinner">19:00 - Ужин 🥨</label></li>
+                        <li class="kitchen-task" style="display:none;"><input type="checkbox" id="kitchen3"> <label for="kitchen3" data-ru="Уборка после ужина (30-60 мин)" data-en="Kitchen cleaning after dinner (30-60 min)">Уборка после ужина (30-60 мин) 🧇</label></li>
+                        <li><input type="checkbox" id="task12"> <label for="task12" data-ru="19:30 - Новогодняя активность" data-en="19:30 - New Year activity">19:30 - Новогодняя активность 🎄</label></li>
+                        <li><input type="checkbox" id="task13"> <label for="task13" data-ru="20:30 - Чтение (5+ стр)" data-en="20:30 - Reading (5+ pages)">20:30 - Чтение (5+ стр) 🧸</label></li>
+                        <li><input type="checkbox" id="task14"> <label for="task14" data-ru="21:00 - Телефон убран" data-en="21:00 - Phone away">21:00 - Телефон убран 🎧</label></li>
+                        <li><input type="checkbox" id="task15"> <label for="task15" data-ru="22:00 - Отбой" data-en="22:00 - Bedtime">22:00 - Отбой ☁️</label></li>
+                    </ul>
+                </div>
+
+                <h3 data-ru="Челленджи дня" data-en="Daily challenges">Челленджи дня ✨</h3>
+                <ul class="task-list challenges">
+                    <li><input type="checkbox" id="ch1"> <label for="ch1" data-ru="Выпить 2л воды" data-en="Drink 2L water">💧 Выпить 2л воды 🥥</label></li>
+                    <li><input type="checkbox" id="ch2"> <label for="ch2" data-ru="Медитация" data-en="Meditation">☁️ Медитация</label></li>
+                    <li><input type="checkbox" id="ch3"> <label for="ch3" data-ru="Уборка одной полки" data-en="Clean one shelf">🎀 Уборка одной полки</label></li>
+                    <li><input type="checkbox" id="ch4"> <label for="ch4" data-ru="Телефон убран за час до сна" data-en="Phone away 1h before bed">🎧 Телефон убран за час до сна</label></li>
+                    <li><input type="checkbox" id="ch5"> <label for="ch5" data-ru="День без сладкого" data-en="No sugar day">🥐 День без сладкого</label></li>
+                </ul>
+
+                <h3 data-ru="Новогодняя активность" data-en="New Year activity">Новогодняя активность 🎄</h3>
+                <div class="new-year-task" id="nyTask"></div>
+
+                <button class="add-btn" id="addTaskBtn" data-ru="+ Добавить задачу" data-en="+ Add task">+ Добавить задачу</button>
+            </section>
+
+            <!-- Вкладка 3: Прогресс -->
+            <section id="tab-progress" class="tab">
+                <h2 data-ru="Мой прогресс" data-en="My progress">Мой прогресс 📈</h2>
+                <div class="widget">
+                    <h3 data-ru="Выполнено сегодня" data-en="Completed today">Выполнено сегодня</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text"><span id="completedCount">0</span> / <span id="totalCount">0</span></p>
+                </div>
+                <div class="widget">
+                    <h3 data-ru="Челленджи" data-en="Challenges">Челленджи ✨</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="challengeProgress"></div>
+                    </div>
+                    <p class="progress-text"><span id="completedChallenges">0</span> / 5</p>
+                </div>
+            </section>
+
+            <!-- Вкладка 4: Цели -->
+            <section id="tab-goals" class="tab">
+                <h2 data-ru="Цели" data-en="Goals">Цели 🎯</h2>
+                <div class="goal-cards" id="goalCards">
+                    <div class="card">🎓 <span data-ru="Поступление в Гимназию №4" data-en="Admission to Gymnasium #4">Поступление в Гимназию №4</span></div>
+                    <div class="card">🇬🇧 IELTS</div>
+                    <div class="card">👗 <span data-ru="Модный бренд" data-en="Fashion brand">Модный бренд</span></div>
+                </div>
+                <button class="add-btn" id="addGoalBtn" data-ru="+ Добавить цель" data-en="+ Add goal">+ Добавить цель</button>
+            </section>
+
+            <!-- Вкладка 5: Карта желаний -->
+            <section id="tab-vision" class="tab">
+                <h2 data-ru="Карта желаний" data-en="Vision Board">Карта желаний 🪽</h2>
+                <div class="vision-board" id="visionBoard">
+                    <div class="upload-zone" id="uploadZone">
+                        <p data-ru="+ Добавить фото/ссылку" data-en="+ Add photo/link">+ Добавить фото/ссылку</p>
+                        <input type="file" id="fileInput" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+                <button class="add-btn" id="addVisionBtn" data-ru="+ Добавить желание" data-en="+ Add wish">+ Добавить желание</button>
+            </section>
+
+            <!-- Вкладка 6: Календарь -->
+            <section id="tab-calendar" class="tab">
+                <h2 data-ru="Календарь" data-en="Calendar">Календарь 📅</h2>
+                <div class="mini-calendar" id="miniCalendar"></div>
+                <button class="add-btn" id="addEventBtn" data-ru="+ Событие" data-en="+ Event">+ Событие</button>
+                <button class="add-btn secondary" id="nextMonthBtn" data-ru="+ Следующий месяц" data-en="+ Next month">+ Следующий месяц</button>
+            </section>
+        </main>
+
+        <!-- Нижняя навигация -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="tab-home">🏠</button>
+            <button class="nav-btn" data-tab="tab-schedule">🗓️</button>
+            <button class="nav-btn" data-tab="tab-progress">📈</button>
+            <button class="nav-btn" data-tab="tab-goals">🎯</button>
+            <button class="nav-btn" data-tab="tab-vision">🪽</button>
+            <button class="nav-btn" data-tab="tab-calendar">📅</button>
+        </nav>
     </div>
-
-    <!-- СТРАНИЦА 2: РАСПИСАНИЕ -->
-    <div class="page" id="page-schedule">
-        <!-- УТРО -->
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f305.png" class="sticker-img">
-                Утро
-            </h3>
-            <label class="task"><input type="checkbox" data-task="wake"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f338.png" class="task-sticker"><span>6:00 — Подъём и умывание</span></label>
-            <label class="task"><input type="checkbox" data-task="breakfast"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f950.png" class="task-sticker"><span>6:15 — Помощь маме и завтрак</span></label>
-            <label class="task"><input type="checkbox" data-task="clean"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f9f9.png" class="task-sticker"><span>7:15 — Уборка кухни</span></label>
-            <label class="task"><input type="checkbox" data-task="walk"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f6b6.png" class="task-sticker"><span>7:30 — Прогулка / Пробежка</span></label>
-            <label class="task"><input type="checkbox" data-task="ready"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f380.png" class="task-sticker"><span>8:00 — Сборы (15 мин)</span></label>
-        </div>
-
-        <!-- УЧЁБА -->
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4da.png" class="sticker-img">
-                Учёба (9:00 – 15:00)
-            </h3>
-            <label class="task"><input type="checkbox" data-task="l1"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4d6.png" class="task-sticker"><span>Урок 1 (50 мин + 10 мин ДЗ)</span></label>
-            <label class="task"><input type="checkbox" data-task="l2"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4d6.png" class="task-sticker"><span>Урок 2 (50 мин + 10 мин ДЗ)</span></label>
-            <label class="task"><input type="checkbox" data-task="l3"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4d6.png" class="task-sticker"><span>Урок 3 (50 мин + 10 мин ДЗ)</span></label>
-            <label class="task"><input type="checkbox" data-task="l4"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4d6.png" class="task-sticker"><span>Урок 4 (50 мин + 10 мин ДЗ)</span></label>
-            <label class="task"><input type="checkbox" data-task="l5"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4d6.png" class="task-sticker"><span>Урок 5 (50 мин + 10 мин ДЗ)</span></label>
-            <label class="task"><input type="checkbox" data-task="deep"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f50d.png" class="task-sticker"><span>15 мин — Глубокое погружение в предмет</span></label>
-        </div>
-
-        <!-- ВЕЧЕР -->
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f306.png" class="sticker-img">
-                После школы
-            </h3>
-            <label class="task"><input type="checkbox" data-task="sport"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f9d8.png" class="task-sticker"><span>Спорт (кардио / пилатес / силовая)</span></label>
-            <label class="task"><input type="checkbox" data-task="walk2"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f342.png" class="task-sticker"><span>Прогулка после школы</span></label>
-            <label class="task"><input type="checkbox" data-task="chores"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f3e0.png" class="task-sticker"><span>Дела по дому (30 мин)</span></label>
-            <label class="task"><input type="checkbox" data-task="dinner-clean"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f37d.png" class="task-sticker"><span>Уборка кухни после ужина</span></label>
-            <label class="task"><input type="checkbox" data-task="sixwhy"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4ad.png" class="task-sticker"><span>Six Why (ссылка)</span></label>
-            <label class="task"><input type="checkbox" data-task="cog"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f9e0.png" class="task-sticker"><span>Когнитивная психология (ссылка)</span></label>
-            <label class="task"><input type="checkbox" data-task="read"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4da.png" class="task-sticker"><span>Чтение (5+ страниц)</span></label>
-        </div>
-
-        <!-- НОВОГОДНЕЕ ВРЕМЯ -->
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f384.png" class="sticker-img">
-                Новогоднее время с Дидиной (40 мин)
-            </h3>
-            <div class="xmas-task" id="xmasTask">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f36a.png" class="xmas-emoji">
-                <div class="xmas-text">Испечь имбирные пряники</div>
-            </div>
-            <label class="task" style="margin-top: 15px;"><input type="checkbox" data-task="xmas"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/2705.png" class="task-sticker"><span>Выполнено!</span></label>
-        </div>
-
-        <!-- УХОД -->
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f6c1.png" class="sticker-img">
-                Уход за собой
-            </h3>
-            <label class="task"><input type="checkbox" data-task="guasha"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f486.png" class="task-sticker"><span>Массаж гуаша (обязательно)</span></label>
-            <label class="task" id="showerTask"><input type="checkbox" data-task="shower"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f6bf.png" class="task-sticker"><span>Душ (3 раза в неделю)</span></label>
-            <label class="task"><input type="checkbox" data-task="nails"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f485.png" class="task-sticker"><span>Маникюр / Педикюр</span></label>
-            <label class="task"><input type="checkbox" data-task="sleep"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f319.png" class="task-sticker"><span>22:00 — Отбой (телефон в 21:00)</span></label>
-        </div>
-
-        <!-- ЧЕЛЛЕНДЖИ -->
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f525.png" class="sticker-img">
-                Челленджи дня
-            </h3>
-            <label class="task"><input type="checkbox" data-task="c1"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f36c.png" class="task-sticker"><span>День без сладкого</span></label>
-            <label class="task"><input type="checkbox" data-task="c2"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4f1.png" class="task-sticker"><span>Телефон убран за час до сна</span></label>
-            <label class="task"><input type="checkbox" data-task="c3"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f5c3.png" class="task-sticker"><span>Уборка одной полки</span></label>
-            <label class="task"><input type="checkbox" data-task="c4"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f9d8.png" class="task-sticker"><span>Медитация</span></label>
-        </div>
-
-        <!-- ВОДА -->
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4a7.png" class="sticker-img">
-                Вода
-            </h3>
-            <div class="water-tracker" id="waterTracker">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4a7.png" class="water-drop" data-drop="1">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4a7.png" class="water-drop" data-drop="2">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4a7.png" class="water-drop" data-drop="3">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4a7.png" class="water-drop" data-drop="4">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4a7.png" class="water-drop" data-drop="5">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4a7.png" class="water-drop" data-drop="6">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4a7.png" class="water-drop" data-drop="7">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4a7.png" class="water-drop" data-drop="8">
-            </div>
-            <div class="water-info" id="waterInfo">0 / 8 стаканов (2000 мл)</div>
-            <button class="add-btn" id="resetWater">🔄 Сбросить</button>
-        </div>
-    </div>
-
-    <!-- СТРАНИЦА 3: ПРОГРЕСС -->
-    <div class="page" id="page-progress">
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4ca.png" class="sticker-img">
-                Сегодняшний прогресс
-            </h3>
-            <div class="stat-number" id="todayPercent">0%</div>
-            <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%"></div></div>
-            <p style="font-size: 13px; opacity: 0.7; margin-top: 10px; text-align: center;" id="progressText">Начни отмечать задачи!</p>
-        </div>
-
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4a7.png" class="sticker-img">
-                Вода за день
-            </h3>
-            <div class="stat-number" id="todayWater">0</div>
-            <p style="font-size: 13px; opacity: 0.7; text-align: center;">стаканов выпито сегодня</p>
-        </div>
-
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f60a.png" class="sticker-img">
-                Настроение сегодня
-            </h3>
-            <div class="mood-options">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f634.png" class="mood-btn" data-mood="tired">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f60c.png" class="mood-btn" data-mood="calm">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f60a.png" class="mood-btn" data-mood="happy">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f929.png" class="mood-btn" data-mood="energetic">
-            </div>
-        </div>
-    </div>
-
-    <!-- СТРАНИЦА 4: ЦЕЛИ -->
-    <div class="page" id="page-goals">
-        <div class="card">
-            <h3 class="card-title">
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f3af.png" class="sticker-img">
-                Главные цели
-            </h3>
-            <label class="task"><input type="checkbox" data-goal="gym"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f3eb.png" class="task-sticker"><span>Поступление в Гимназию №4</span></label>
-            <label class="task"><input type="checkbox" data-goal="ielts"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f1ec-1f1e7.png" class="task-sticker"><span>Сдать IELTS</span></label>
-            <label class="task"><input type="checkbox" data-goal="brand"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f457.png" class="task-sticker"><span>Создать модный бренд</span></label>
-            <button class="add-btn" id="addGoalBtn">+ Добавить цель</button>
-        </div>
-    </div>
-
-    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
-    <nav class="bottom-nav">
-        <div class="nav-item active" onclick="showPage('home', this)">
-            <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f3e0.png" class="nav-icon">Главная
-        </div>
-        <div class="nav-item" onclick="showPage('schedule', this)">
-            <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4c5.png" class="nav-icon">План
-        </div>
-        <div class="nav-item" onclick="showPage('progress', this)">
-            <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f4c8.png" class="nav-icon">Прогресс
-        </div>
-        <div class="nav-item" onclick="showPage('goals', this)">
-            <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f3af.png" class="nav-icon">Цели
-        </div>
-    </nav>
-
-    <script>
-        // НОВОГОДНИЕ АКТИВНОСТИ
-        const xmasActivities = [
-            { emoji: '1f36a', text: 'Испечь имбирные пряники' },
-            { emoji: '2744', text: 'Вырезать снежинки из бумаги' },
-            { emoji: '2615', text: 'Выпить какао на улице' },
-            { emoji: '1f381', text: 'Упаковать маленький подарок' },
-            { emoji: '1f384', text: 'Украсить ёлку новой игрушкой' },
-            { emoji: '1f9e6', text: 'Найти самые тёплые тапочки' },
-            { emoji: '1f3ac', text: 'Посмотреть новогодний фильм' },
-            { emoji: '1f4dd', text: 'Написать письмо Деду Морозу' },
-            { emoji: '1f56f', text: 'Зажечь свечу и помечтать' },
-            { emoji: '1f3a8', text: 'Нарисовать зимний пейзаж' }
-        ];
-
-        const daysInMonth = 31;
-        const dayNames = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-        const fullDayNames = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
-
-        function isDutyDay(day) {
-            if (day === 1) return true;
-            const adjusted = day - 2;
-            const cycle = Math.floor(adjusted / 4);
-            const pos = adjusted % 4;
-            return pos >= 2;
-        }
-
-        const today = new Date();
-        const currentDay = today.getDate();
-        const currentMonth = today.getMonth();
-        let selectedDay = (currentMonth === 11) ? currentDay : 1;
-
-        function buildDaySwitcher() {
-            const container = document.getElementById('daySwitcher');
-            container.innerHTML = '';
-            for (let i = 1; i <= daysInMonth; i++) {
-                const date = new Date(2026, 11, i);
-                const dayName = dayNames[date.getDay()];
-                const btn = document.createElement('div');
-                btn.className = 'day-btn' + (isDutyDay(i) ? ' duty-day' : '') + (i === selectedDay ? ' active' : '');
-                btn.innerHTML = `<span class="day-num"><LaTex>id_1</LaTex>{dayName}</span>`;
-                btn.onclick = () => selectDay(i);
-                container.appendChild(btn);
-            }
-            setTimeout(() => {
-                const activeBtn = container.querySelector('.active');
-                if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-            }, 100);
-        }
-
-        function selectDay(day) {
-            selectedDay = day;
-            buildDaySwitcher();
-            updateHeader();
-            loadDayData();
-        }
-
-        function updateHeader() {
-            const date = new Date(2026, 11, selectedDay);
-            document.getElementById('dateDisplay').textContent = `<LaTex>id_2</LaTex>{selectedDay} декабря`;
-
-            const badge = document.getElementById('dutyBadge');
-            if (isDutyDay(selectedDay)) {
-                badge.textContent = '🧹 Дежурство';
-                badge.className = 'duty-badge duty-on';
-            } else {
-                badge.textContent = '☕ Отдых';
-                badge.className = 'duty-badge duty-off';
-            }
-
-            const xmas = xmasActivities[(selectedDay - 1) % xmasActivities.length];
-            document.getElementById('xmasTask').innerHTML = `
-                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/<LaTex>id_3</LaTex>{xmas.text}</div>
-            `;
-
-            document.getElementById('countdown').textContent = 31 - selectedDay;
-
-            const dayOfWeek = date.getDay();
-            const showerTask = document.getElementById('showerTask');
-            if ([1, 3, 5].includes(dayOfWeek)) {
-                showerTask.style.display = 'flex';
-            } else {
-                showerTask.style.display = 'none';
-            }
-        }
-
-        function showPage(pageId, element) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById('page-' + pageId).classList.add('active');
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            element.classList.add('active');
-            if (pageId === 'progress') updateProgress();
-        }
-
-        function getStorageKey() {
-            return `dec2026_day${selectedDay}`;
-        }
-
-        function saveDayData() {
-            const data = {
-                tasks: {},
-                water: document.querySelectorAll('.water-drop.filled').length,
-                playlist: document.getElementById('playlistInput').value,
-                gratitude: document.getElementById('gratitudeInput').value,
-                mood: document.querySelector('.mood-btn.selected')?.dataset.mood
-            };
-            document.querySelectorAll('.task input[type="checkbox"]').forEach(cb => {
-                if (cb.dataset.task) data.tasks[cb.dataset.task] = cb.checked;
-            });
-            localStorage.setItem(getStorageKey(), JSON.stringify(data));
-        }
-
-        function loadDayData() {
-            const raw = localStorage.getItem(getStorageKey());
-            if (!raw) {
-                document.querySelectorAll('.task input[type="checkbox"]').forEach(cb => {
-                    cb.checked = false;
-                    cb.parentElement.classList.remove('completed');
-                });
-                resetWater();
-                return;
-            }
-            const data = JSON.parse(raw);
-
-            document.querySelectorAll('.task input[type="checkbox"]').forEach(cb => {
-                if (cb.dataset.task && data.tasks[cb.dataset.task]) {
-                    cb.checked = true;
+    <script src="script.js"></script>
+</body>
+</html>
